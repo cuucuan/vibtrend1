@@ -46,14 +46,16 @@ def C(t,v):
  if 2<=len(X)<=5 and T[-1]-T[X[-1]]<14 and Y[-1]>H and Y[-1]>=max(Y[i]for i in X)*.85 and not any(S[i]>H and S[i+1]>H for i in range(N-6)):return 4,-1
  K=W.index(P);rec=sum(1 for i in range(N)if abs(i-K)>7 and S[i]>H);rn=0;rr=0
  for x in S:rr=rr+1 if x>o+.3*q else 0;rn=max(rn,rr)
- if P>o*1.3 and P>z*1.35 and z<o+.6*q and rec==0 and K<=N-4 and S[K]>o*1.25 and rn<=7:
+ if P>o*1.3 and P>z*1.25 and z<o+.6*q and rec==0 and K<=N-4 and (S[K]>o*1.25 or P>o*1.45) and rn<=10 and (z<o+.32*q or (P>o*2.2 and S[K]<z*1.15) or (z<o+.45*q and S[-1]<S[K]-.25*q and S[-1]<S[-6]-.05*q)) and len(pts:=[T[i]for i in range(n)if abs(T[i]-b[K])<=7.5 and Y[i]>o+.45*q])>=3 and pts[-1]-pts[0]>=2.5:
   bl2=max(S[:max(1,K-2)]);j=next((k for k in range(n)if T[k]>=b[K]-6),n);ons=b[K]-1.5
   while j<n:
    if Y[j]>bl2+.19*(P-bl2):ons=(T[j-1]+T[j])/2 if j else T[j];break
    j+=1
   return 2,ons
+ if b[-1]-b[bc]<14 and z<o*1.25:return 3,-1
+ if any(S[i]>z*.95 and S[i+1]>z*.95 for i in range(max(0,bc-6))) and z<o*1.35:return 3,-1
  if z<=o*1.16 and max(S[i+2]-S[i]for i in range(N-2))<o*.08:return 3,-1
- if z<=max(S[:d+3])*1.15 and any(S[i]<=o+.2*max(z-o,0)+.02*o and S[i+1]<=o+.2*max(z-o,0)+.02*o for i in range(d+2,N-1)):return 3,-1
+ if z<=max(S[:d+3])*1.15 and any(S[i]<=o+.2*max(z-o,0)+.02*o and S[i+1]<=o+.2*max(z-o,0)+.02*o and S[i+2]<=o+.2*max(z-o,0)+.02*o and max(S[bc:i])>o+.5*(z-o) for i in range(bc+6,N-2)):return 3,-1
  s0=min(bc+3,N-2);m=N-s0;sx=PB[N]-PB[s0];sy=PS[N]-PS[s0];sl2=(m*(PBS[N]-PBS[s0])-sx*sy)/max(1e-9,m*(PB2[N]-PB2[s0])-sx*sx);r=sl2*(b[-1]-b[s0])
  if (r>o*.28 or sl2>o*.0046 and r>.2*(L-o))and z>M(S[s0:s0+3]or[z])*1.05:return 0,on
  return 1,on
