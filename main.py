@@ -32,7 +32,7 @@ def C(t,v):
   if on<b[ii]-4.5 and S[ii]>bl+.25*D and S[ii]-S[max(0,ii-5)]<.3*D:on=b[ii]
   elif on<b[ii]-3:on=b[ii]-3 if onp>=b[ii]-6 and S[ii]-S[max(0,ii-5)]>.06*D else max(onp,b[ii]-6)
   if onp>b[ii]-3 and S[min(ii+5,N-1)]>bl+.12*D and (onp-b[ii]<2 or (S[min(ii+5,N-1)]-S[ii])/(S[ii]-S[max(0,ii-5)]+.01)>1.05):
-   if S[ii]<bl+.1*D:on=b[ii]-9-1.5*(bc-ii)if onp>b[ii]else(onp-1.5*(bc-ii)if bc-ii<3 else onp-4.5*(bc-ii))
+   if S[ii]<bl+.1*D:on=b[ii]-1.5 if bc-ii<=1 else(b[bc]-4.5 if onp<=b[ii] and S[bc-1]<bl+.15*D and S[bc-1]-S[ii]<.04*D else(b[ii]-9-1.5*(bc-ii)if onp>b[ii]else(onp-1.5*(bc-ii)if bc-ii<3 else onp-4.5*(bc-ii))))
    else:
     thr=bl+.05*D;i=next((i for i in range(max(1,ii-2),N)if S[i]>thr),N-1);on=b[i]-9-9*(S[i]-S[i-1])/D if S[i]-S[i-1]>=.1*D else (b[i]-3+3*(thr-S[i-1])/(S[i]-S[i-1])if S[i]>S[i-1]and S[i-1]<=thr else b[i]-4.5+20*(S[i]-thr)/D)
   elif S[ii]>bl+.25*D and max(S[i]-S[i-1]for i in range(max(1,ii-2),min(N,ii+7)))<.2*D:
@@ -47,9 +47,9 @@ def C(t,v):
  K=W.index(P);rec=sum(1 for i in range(N)if abs(i-K)>7 and S[i]>H);rn=0;rr=0
  for x in S:rr=rr+1 if x>o+.3*q else 0;rn=max(rn,rr)
  if P>o*1.3 and P>z*1.25 and z<o+.6*q and rec==0 and K<=N-4 and (S[K]>o*1.25 or P>o*1.45) and rn<=10 and (z<o+.32*q or (P>o*2.2 and S[K]<z*1.15) or (z<o+.45*q and S[-1]<S[K]-.25*q and S[-1]<S[-6]-.05*q)) and len(pts:=[T[i]for i in range(n)if abs(T[i]-b[K])<=7.5 and Y[i]>o+.45*q])>=3 and pts[-1]-pts[0]>=2.5:
-  bl2=max(S[:max(1,K-2)]);j=next((k for k in range(n)if T[k]>=b[K]-6),n);ons=b[K]-1.5
+  bl2=max(sorted(S[:max(1,K-2)])[(max(1,K-2))//4],.7*max(S[:max(1,K-2)]));j=next((k for k in range(n)if T[k]>=b[K]-15),n);ons=b[K]-1.5
   while j<n:
-   if Y[j]>bl2+.19*(P-bl2):ons=(T[j-1]+T[j])/2 if j else T[j];break
+   if Y[j]>bl2+.15*(P-bl2) and M(Y[j:j+5])>bl2+.3*(P-bl2) and T[min(j+4,n-1)]-T[j]<12:ons=T[j];break
    j+=1
   return 2,ons
  if b[-1]-b[bc]<14 and z<o*1.25:return 3,-1
